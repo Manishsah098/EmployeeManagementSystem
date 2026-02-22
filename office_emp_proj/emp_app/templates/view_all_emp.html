@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.rtl.min.css" integrity="sha384-CfCrinSRH2IR6a4e6fy2q6ioOX7O6Mtm1L9vRvFZ1trBncWmMePhzvafv7oIcWiW" crossorigin="anonymous">
+
+    <title>Office Employee Management System</title>
+    <style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        min-height: 100vh;
+        font-family: 'Segoe UI', Tahoma, Verdana, sans-serif;
+    }
+
+    .container {
+        background: #ffffff;
+        margin-top: 40px;
+        margin-bottom: 40px;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        max-width: 1200px;
+    }
+
+    h1 {
+        font-weight: 700;
+        color: #4b0082;
+        margin-bottom: 10px;
+    }
+
+    hr {
+        margin: 15px 0 25px 0;
+        border: none;
+        height: 3px;
+        background: linear-gradient(to right, #667eea, #764ba2);
+    }
+
+    /* Custom Table Styling */
+    .table {
+        border-radius: 15px;
+        overflow: hidden;
+        background-color: #ffffff;
+        color: #333;
+    }
+
+    .table thead {
+        background: linear-gradient(to right, #667eea, #764ba2);
+        color: #ffffff;
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 14px;
+    }
+
+    .table th,
+    .table td {
+        vertical-align: middle;
+        text-align: center;
+        padding: 12px;
+    }
+
+    .table-striped tbody tr:nth-of-type(odd) {
+        background-color: #f4f6ff;
+    }
+
+    .table tbody tr:hover {
+        background-color: #e9ecff;
+        transition: 0.3s ease;
+    }
+
+    /* Make table responsive */
+    .table {
+        overflow-x: auto;
+    }
+</style>
+  </head>
+  <body>
+    <center>
+        <div class="container">
+      <h1>All Employee Details!</h1>
+      <hr>
+      <table class="table table-dark table-striped">
+  <thead>
+    <tr>
+      <th scope="col">#</th>
+      <th scope="col">First Name</th>
+      <th scope="col">Last Name</th>
+      <th scope="col">Salary</th>
+      <th scope="col">Bonus</th>
+      <th scope="col">Phone Number</th>
+      <th scope="col">Role</th>
+      <th scope="col">Department</th>
+      <th scope="col">Location</th>
+      <th scope="col">Hiredate</th>
+    </tr>
+  </thead>
+  {% for emp in emps %}
+  <tbody>
+    <tr>
+      <th scope="row">{{emp.id}}</th>
+      <td>{{emp.first_name}}</td>
+      <td>{{emp.last_name}}</td>
+      <td>{{emp.salary}}</td>
+      <td>{{emp.bonus}}</td>
+      <td>{{emp.phone}}</td>
+      <td>{{emp.role.name}}</td>
+      <td>{{emp.dept.name}}</td>
+      <td>{{emp.dept.location}}</td>
+      <td>{{emp.hire_date}}</td>
+    </tr>
+</tbody>
+      {% endfor %}
+</table>
+
+        </div>
+
+    <!-- Optional JavaScript; choose one of the two! -->
+
+    <!-- Option 1: Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+    <!-- Option 2: Separate Popper and Bootstrap JS -->
+    <!--
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js" integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y" crossorigin="anonymous"></script>
+    -->
+ </center>
+</body>
+</html>
